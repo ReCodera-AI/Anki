@@ -1,59 +1,26 @@
-# Anki
+# Anki by ReCodera-AI
 
-[![Build Status](https://github.com/ankitects/anki/actions/workflows/ci.yml/badge.svg)](https://github.com/ankitects/anki/actions/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-dev--docs.ankiweb.net-blue)](https://dev-docs.ankiweb.net/en/latest/)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ankitects_anki&metric=coverage)](https://sonarcloud.io/summary/new_code?id=ankitects_anki)
+An independently maintained, unofficial fork of [Anki Desktop](https://github.com/ankitects/anki) with two enhancements for working in the card Browser: language-aware sorting and control over which side a preview opens on.
 
-> This repository contains the source code for Anki's desktop application. The project combines a web frontend, a Qt desktop interface, Python libraries, and a Rust core.
+[Download the fork](https://github.com/ReCodera-AI/Anki/releases/latest) · [Browse releases](https://github.com/ReCodera-AI/Anki/releases) · [Official Anki](https://apps.ankiweb.net/)
 
-This repo contains the source code for the computer version of
-[Anki](https://apps.ankiweb.net).
+> This repository and its downloads represent ReCodera-AI's fork. The enhancements below are specific to this fork. The upstream Anki project maintains and publishes the official application.
 
-## About
+## Fork enhancements
 
-Anki is a spaced repetition program. Please see the [website](https://apps.ankiweb.net) to learn more.
-
-The desktop application is developed as a multi-layer project. Its frontend and native interface communicate with the Python collection layer and Rust core; Protocol Buffers define interfaces shared between these components. Fluent files provide the source for translated interface messages.
-
-## Repository Guide
-
-| Path | Purpose |
+| Enhancement | What it does |
 | --- | --- |
-| `ts/` | Svelte and TypeScript frontend, including browser-based end-to-end tests in `ts/tests/e2e/`. |
-| `qt/aqt/` | PyQt desktop interface and embedded web application integration. |
-| `pylib/anki/` | Python collection and application library. `pylib/rsbridge/` connects Python to Rust. |
-| `rslib/` | Rust core implementation and services. |
-| `proto/` | Protocol Buffer definitions used across application layers. |
-| `ftl/core/`, `ftl/qt/` | Fluent translation source files for shared and Qt-specific messages. |
-| `docs/` | Contributor guidance and development setup documentation. |
-| `docs-site/` | Anki user and developer documentation, including the unit testing guide. |
-| `qt/installer/` | Briefcase-based installer and platform-specific templates. |
-| `justfile` | Canonical recipes for running, building, formatting, linting, and testing. |
-| `AGENTS.md` | Project workflow, implementation, translation, and verification rules for contributors and AI agents. |
-| `CONTRIBUTORS` | List of project contributors. |
-| `LICENSE` | Project license. |
+| **Language-aware Browser sorting** | Orders the Sort Field using language-specific collation rules, including for languages such as Russian. Choose from **Automatic**, **Manual**, and **Browser** modes. |
+| **Card preview side selection** | Choose whether a card opens on its question or answer side when previewing it in the Browser. |
 
-Build output is generated under `out/`; treat it as disposable output and make source changes in the corresponding source directories instead.
+## Download and install
 
-## Getting Started
+Open the [latest ReCodera-AI release](https://github.com/ReCodera-AI/Anki/releases/latest) and download the Windows EXE from **Assets**. The release notes describe the upstream changes included in each build and the features carried by this fork. A SHA-256 checksum is provided with the installer.
 
-### Contributing
+## Development
 
-Want to contribute to Anki? Check out the [Contribution Guidelines](./docs/contributing.md).
+The project uses Anki's desktop architecture: a Qt interface and Python libraries backed by Rust, with a Svelte and TypeScript frontend. See the [development setup](docs/development.md), [contributing guide](docs/contributing.md), and [repository workflow](AGENTS.md) to get started.
 
-For more information on building and developing, please see [Development](./docs/development.md).
+## Credits and license
 
-Before making changes, review [Project Workflow Rules](./AGENTS.md). Build and development tasks are exposed as recipes in `justfile`; run `just --list` to see the available commands. Typical commands include `just run` for a development build, `just check` for the main checks, and `just test-rust`, `just test-py`, or `just test-ts` for language-specific tests. Refer to the development guide for prerequisites and setup details.
-
-#### Contributors
-
-The following people have contributed to Anki: [CONTRIBUTORS](./CONTRIBUTORS)
-
-### Anki Betas
-
-If you'd like to try development builds of Anki but don't feel comfortable
-building the code, please see [Anki betas](https://docs.ankiweb.net/releases/betas/intro).
-
-## License
-
-Anki's license: [LICENSE](./LICENSE)
+Anki is developed by the [upstream Anki project](https://github.com/ankitects/anki) and its [contributors](CONTRIBUTORS). ReCodera-AI maintains the fork-specific enhancements. The source is available under the [GNU Affero General Public License, version 3 or later](LICENSE).
